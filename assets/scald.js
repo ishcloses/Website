@@ -41,6 +41,14 @@
     pp.addEventListener('click', function () { paused = !paused; track.classList.toggle('paused', paused); pp.textContent = paused ? 'Play' : 'Pause'; });
   } else if (pp) { pp.remove(); }
 
+  /* one animation clock for the whole page, so smooth scrolling and the 3D camera move in the same frame */
+  var tickers = [], ticking = false;
+  var addTick = function (fn, first) {
+    if (first) tickers.unshift(fn); else tickers.push(fn);
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function tick(now) { for (var i = 0; i < tickers.length; i++) tickers[i](now); requestAnimationFrame(tick); });
+  };
+
   /* one scroll listener for everything that follows the scroll */
   var jobs = [], queued = false, vh = function () { return window.innerHeight; };
   var frame = function () { queued = false; for (var i = 0; i < jobs.length; i++) jobs[i](); };
@@ -98,80 +106,88 @@
   var smooth = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   var animate = !reduced && root.classList.contains('fx');
 
-  /* ---------- 01 the scene: a live 3D flight. Above the clouds at night, down through them, along an avenue
-     to one tower, through its lit window, then a turn inside the dark office to look back out. The headline is there. ---------- */
-  var scene = $('.scene'), stage = $('#stage'), city = $('#city'), room = $('#room'), heroIn = $('#hero-in'), hint = $('#hint');
-  var gl = $('#gl'), skyLine = $('#sky-line'), dip = $('#dip');
+  /* ---------- 01 the hero: a week in your calendar. Your own meetings are there; as you scroll, booked calls
+     drop into the gaps one by one until the week is full ---------- */
+  var scene = $('.scene'), stage = $('#stage'), heroIn = $('#hero-in');
   var heroShown = false, onHeroShow = [];
-  var showHero = function () { if (heroShown) return; heroShown = true; heroIn.classList.add('show'); onHeroShow.forEach(function (fn) { fn(); }); };
-  if (scene && gl) (function () {
-    var portrait = function () { return innerWidth / innerHeight < .8; };
-    var p = 0, pS = 0, inView = true, sillY = 0, refl = $('#refl'), scrim = $('.scrim', stage), flight = null, src = gl;
-    var set = function (el, o, tf) {
-      if (!el) return;
-      el.style.opacity = o.toFixed(3);
-      if (tf !== undefined) el.style.transform = tf;
-      el.style.visibility = o < .002 ? 'hidden' : '';
+  var showHero = function () { if (heroShown) return; heroShown = true; onHeroShow.forEach(function (fn) { fn(); }); };
+  var cal = $('#cal');
+  if (cal && scene && stage) (function () {
+    var body = $('.cal-body', cal), out = $('#cal-n'), state = $('#cal-st'), toast = $('#cal-toast');
+    var tMain = toast && $('b', toast), tSub = toast && $('small', toast);
+    var H0 = 9, H1 = 18, DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+    /* [day, start hour, length in hours, title, where it came from, who booked] (an example week) */
+    var OWN = [[0, 9, 1, 'Team stand-up'], [0, 12.5, 1, 'Lunch'], [1, 9.5, 1.5, 'Deep work'], [1, 13, 1, 'Lunch'], [2, 9, .5, 'Stand-up'],
+      [2, 12.5, 1, 'Lunch'], [3, 9, 1, 'Weekly planning'], [3, 12.5, 1, 'Lunch'], [3, 15, 1, 'Content review'], [4, 9, 1, 'Ops sync'],
+      [4, 12, 1, 'Lunch'], [4, 16.5, 1, 'Week wrap-up']];
+    var BOOK = [[1, 11.5, .5, 'Discovery call', 'Meta ads', 'Jimmy'], [3, 10.5, 1, 'Strategy call', 'Meta ads', 'Eliana'], [0, 15, .5, 'Discovery call', 'Lead form', 'Victoria'],
+      [2, 14, 1, 'Strategy call', 'Meta ads', 'Mike'], [4, 10.5, .5, 'Discovery call', 'Retargeting', 'John'], [0, 10.5, 1, 'Strategy call', 'Meta ads', 'Sofia'],
+      [2, 10, .5, 'Discovery call', 'Meta ads', 'Marcus'], [3, 14, .5, 'Discovery call', 'Funnel', 'Priya'], [1, 15, 1, 'Strategy call', 'Meta ads', 'Daniel'],
+      [4, 13.5, 1, 'Strategy call', 'Retargeting', 'Hannah'], [2, 16, .5, 'Discovery call', 'Meta ads', 'Omar'], [0, 16.5, .5, 'Discovery call', 'Lead form', 'Grace'],
+      [3, 16.5, 1, 'Strategy call', 'Meta ads', 'Leo'], [1, 16.5, .5, 'Discovery call', 'Funnel', 'Chloe'], [4, 15, .5, 'Discovery call', 'Meta ads', 'Ethan'],
+      [2, 11.5, .5, 'Discovery call', 'Retargeting', 'Maya'], [0, 14, .5, 'Discovery call', 'Meta ads', 'Noah']];
+    var now = new Date(), wd = now.getDay(), today = wd >= 1 && wd <= 5 ? wd - 1 : 2;
+    var monday = new Date(now); monday.setDate(now.getDate() - ((wd + 6) % 7));
+    var fmt = function (h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return ((hh + 11) % 12 + 1) + ':' + (mm < 10 ? '0' : '') + mm + (hh >= 12 ? ' PM' : ' AM'); };
+    var mk = function (tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+    var pct = function (h) { return ((h - H0) / (H1 - H0) * 100).toFixed(3) + '%'; };
+    body.appendChild(mk('div', 'cal-corner'));
+    DAY.forEach(function (d, i) {
+      var dt = new Date(monday); dt.setDate(monday.getDate() + i);
+      var hd = mk('div', 'cal-dh' + (i === today ? ' today' : '')); hd.appendChild(mk('span', '', d)); hd.appendChild(mk('b', '', String(dt.getDate()))); body.appendChild(hd);
+    });
+    var gut = mk('div', 'cal-gut');
+    for (var h = H0 + 1; h < H1; h++) { var hs = mk('span', '', ((h + 11) % 12 + 1) + (h >= 12 ? ' PM' : ' AM')); hs.style.top = pct(h); gut.appendChild(hs); }
+    body.appendChild(gut);
+    var cols = DAY.map(function () { var c = mk('div', 'cal-col'); body.appendChild(c); return c; });
+    var ev = function (cls, b) {
+      var e = mk('div', 'ev ' + cls + (b[2] < 1 ? ' short' : '')), who = b[5];
+      e.appendChild(mk('b', 'ev-t', who || b[3])); e.appendChild(mk('b', 'ev-ts', who || b[3].split(' ')[0]));
+      e.appendChild(mk('span', 'ev-m', who && b[2] < 1 ? fmt(b[1]).replace(/ [AP]M$/, '') : fmt(b[1])));
+      e.style.top = pct(b[1]); e.style.height = 'calc(' + (b[2] / (H1 - H0) * 100).toFixed(3) + '% - 3px)';
+      cols[b[0]].appendChild(e); return e;
     };
-    var aim = function () {                   // where the floor line of the drawn room is on screen
-      var svg = $(portrait() ? '.room-p' : '.room-l', room), sl = svg && $('.sill', svg); if (!sl) return;
-      var t = room.style.transform; room.style.transform = 'none';
-      sillY = sl.getBoundingClientRect().top - stage.getBoundingClientRect().top;
-      room.style.transform = t;
+    OWN.forEach(function (o) { ev('ev-o', o); });
+    var hr = now.getHours() + now.getMinutes() / 60, nowH = wd >= 1 && wd <= 5 && hr > H0 + .25 && hr < H1 - .25 ? hr : 11.75;
+    var nl = mk('div', 'cal-now'); nl.style.top = pct(nowH); cols[today].appendChild(nl);
+    var calls = BOOK.map(function (b) { return ev('ev-b', b); });
+
+    var N = calls.length, shown = -1, auto = 0, sp = 0, hideT = 0;
+    var apply = function () {
+      var n = clamp(Math.max(auto, Math.round(sp * N)), 0, N);
+      if (n === shown) return;
+      for (var i = 0; i < N; i++) calls[i].classList.toggle('on', i < n);
+      if (animate && toast && shown >= 0 && n > shown) {
+        var b = BOOK[n - 1];
+        tMain.textContent = n === N ? 'Your week is fully booked' : 'New call booked';
+        tSub.textContent = b[5] + ' · ' + b[3] + ' · ' + DAY[b[0]] + ' ' + fmt(b[1]);
+        toast.classList.add('on'); clearTimeout(hideT);
+        hideT = setTimeout(function () { toast.classList.remove('on'); }, n === N ? 3200 : 1700);
+      }
+      shown = n; out.textContent = n;
+      cal.classList.toggle('full', n === N);
+      if (state) state.textContent = n === N ? 'Week fully booked' : 'Scroll to fill your week';
     };
-    var drawRefl = function () {             // the polished floor mirrors the view through the glass
-      if (!refl || !sillY || !src.width) return;
-      var W = stage.clientWidth, H = stage.clientHeight;
-      if (refl.width !== src.width || refl.height !== src.height) { refl.width = src.width; refl.height = src.height; }
-      var x = refl.getContext('2d'), k = src.width / W;
-      x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, refl.width, refl.height);
-      x.setTransform(k, 0, 0, k, 0, 0);
-      x.save(); x.beginPath(); x.rect(0, sillY, W, H - sillY); x.clip();
-      x.translate(0, 2 * sillY); x.scale(1, -1); x.drawImage(src, 0, 0, W, H); x.restore();
-      x.globalCompositeOperation = 'destination-out';
-      var g = x.createLinearGradient(0, sillY, 0, H); g.addColorStop(0, 'rgba(0,0,0,.15)'); g.addColorStop(.55, 'rgba(0,0,0,.85)'); g.addColorStop(1, '#000');
-      x.fillStyle = g; x.fillRect(0, sillY, W, H - sillY);
-    };
-    /* the end state: inside, the drawn office frames the view and the headline is up */
-    var IN = .86;                             // the scroll point where the camera passes through the glass
-    var frame = function (q) {
-      var r = q >= IN ? smooth(IN, IN + .05, q) : 0;
-      set(dip, q < IN ? smooth(IN - .05, IN - .004, q) : 1 - smooth(IN + .005, IN + .06, q));
-      set(room, r, 'scale(' + (1.03 - .03 * r).toFixed(4) + ')');
-      if (scrim) scrim.style.opacity = r.toFixed(3);
-      if (q >= IN) showHero(); else if (q < IN - .02 && heroShown) { heroShown = false; heroIn.classList.remove('show'); }
-      var o = smooth(.03, .12, q);
-      set(skyLine, 1 - o, 'translate3d(0,calc(-50% - ' + (60 * o).toFixed(1) + 'px),0)');
-      if (hint) hint.style.opacity = (1 - smooth(0, .04, q)).toFixed(3);
-    };
-    /* if 3D is not available, fall back to a still photo of the city behind the drawn office */
-    var fallback = function () {
-      stage.classList.add('nogl'); src = city;
-      var seq = new Seq('assets/scene/city-' + (portrait() ? 'm' : 'd') + '/', 1, function () { paint(city, seq, 0, { ax: .5, ay: .5 }); aim(); drawRefl(); });
-      set(room, 1, 'none'); if (scrim) scrim.style.opacity = 1; set(skyLine, 0); if (hint) hint.style.opacity = 0; showHero();
-    };
+    /* how far through the hero you are: pinned on a laptop, or as the calendar passes up a phone screen */
+    var mq = matchMedia('(min-width: 900px) and (min-height: 600px)'), top0 = 0, span0 = 1;
+    var geom = function () { var r = scene.getBoundingClientRect(); top0 = r.top + window.scrollY; span0 = Math.max(1, scene.offsetHeight - stage.clientHeight); };
     var measure = function () {
-      var r = scene.getBoundingClientRect(), span = scene.offsetHeight - innerHeight;
-      p = clamp(-r.top / (span || 1), 0, 1);
-      inView = r.bottom > 0;
+      if (!animate) return;
+      if (mq.matches) sp = clamp((window.scrollY - top0) / span0 / .85, 0, 1);
+      else { var r = cal.getBoundingClientRect(), v = innerHeight; sp = clamp((v * .62 - r.top) / Math.max(200, r.height * .8), 0, 1); }   // fills while the calendar is on screen
+      apply();
     };
-    aim();
-    addEventListener('resize', function () { aim(); if (flight) { flight.resize(); if (!animate) { flight.inside(0); drawRefl(); } } });
-    if (!animate) { set(room, 1, 'none'); if (scrim) scrim.style.opacity = 1; showHero(); }
-    else { jobs.push(measure); frame(0); }
-    import(new URL('assets/flight.js', document.baseURI).href).then(function (m) {
-      flight = m.createFlight(gl, { small: portrait() || matchMedia('(pointer: coarse)').matches });
-      stage.classList.add('gl-on');
-      if (!animate) { flight.inside(0); drawRefl(); return; }
-      measure(); pS = p;
-      (function loop(now) {
-        requestAnimationFrame(loop);
-        if (!inView) return;
-        pS += (p - pS) * .12; if (Math.abs(p - pS) < .0002) pS = p;   // the camera eases after your scroll
-        if (pS < IN) flight.render(pS / IN, now); else { flight.inside(now); drawRefl(); }
-        frame(pS);
-      })(performance.now());
-    }).catch(function (e) { if (window.console) console.warn('3D flight unavailable', e); fallback(); });
+    geom();
+    if (window.ResizeObserver) new ResizeObserver(function () { geom(); measure(); }).observe(doc.body);
+    addEventListener('load', function () { geom(); measure(); });
+    addEventListener('resize', geom);
+    jobs.push(measure);
+    apply();
+    /* the first few land on their own, so the week is already moving before you scroll */
+    onHeroShow.push(function () {
+      if (!animate) { auto = N; apply(); return; }
+      [650, 1150, 1650].forEach(function (t, i) { setTimeout(function () { auto = Math.max(auto, i + 1); apply(); }, t); });
+    });
   })();
 
   /* ---------- 03 the SCALD Method: a real tower; the floors light from the ground up as you read each step ---------- */
@@ -216,12 +232,13 @@
 
   if (reduced || !('IntersectionObserver' in window)) {
     root.classList.remove('fx', 'intro-on');
+    showHero();
     frame();
     return;
   }
 
   try {
-    var go = function () { root.classList.add('go'); };
+    var go = function () { root.classList.add('go'); showHero(); };
 
     /* ---------- the intro: the line types itself out, the name appears, the count runs to 100, then it lifts ---------- */
     var intro = $('#intro');
@@ -305,7 +322,8 @@
       var ls = doc.createElement('script'); ls.src = 'https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js'; ls.async = true;
       ls.onload = function () {
         if (!window.Lenis) return;
-        var lenis = new window.Lenis({ lerp: .11, autoRaf: true });
+        var lenis = new window.Lenis({ lerp: .085, wheelMultiplier: .9, autoRaf: false });
+        addTick(function (t) { lenis.raf(t); }, true);
         $$('a[href^="#"]').forEach(function (a) {
           a.addEventListener('click', function (e) {
             var id = a.getAttribute('href'), t = id.length > 1 && $(id);
