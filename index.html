@@ -8,286 +8,330 @@
 <meta property="og:title" content="scalD | Meta Ads Client Acquisition for Agencies &amp; SaaS">
 <meta property="og:description" content="A predictable client acquisition channel, built for you and owned by you. We build your offer, Meta ads, funnel and CRM so qualified clients come to you.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#030B14">
+<meta name="theme-color" content="#0C0C0D">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Geist+Mono:wght@400;500&family=Sora:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/scald.css">
+<script>(function(d){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("fx");try{if(!sessionStorage.getItem("scald-intro")&&!location.hash)d.classList.add("intro-on")}catch(e){}setTimeout(function(){if(!window.scaldFx)d.classList.remove("fx","intro-on")},4000)})(document.documentElement)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Crimson+Pro:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/rebrand.css">
-<script src="assets/rebrand.js" defer></script>
-<script>document.documentElement.classList.add('js')</script>
-<script src="assets/site.js" defer></script>
-<script src="assets/city.js" defer></script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<script src="assets/scald.js" defer></script>
 </head>
-<body>
+<body data-page="home">
 <a class="skip" href="#main">Skip to the content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 36 44"><rect x="0" y="0" width="4.2" height="44"/><rect x="6.4" y="0" width="17.38" height="3.2"/><rect x="6.4" y="5.83" width="24.7" height="3.2"/><rect x="6.4" y="11.66" width="27.99" height="3.2"/><rect x="6.4" y="17.49" width="29.43" height="3.2"/><rect x="6.4" y="23.31" width="29.43" height="3.2"/><rect x="6.4" y="29.14" width="27.99" height="3.2"/><rect x="6.4" y="34.97" width="24.7" height="3.2"/><rect x="6.4" y="40.8" width="17.38" height="3.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M13.6 9.4l2 2"/></symbol>
-  <symbol id="i-ref" viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="3"/><circle cx="16.6" cy="9.6" r="2.5"/><path d="M2.6 19.5c.6-3.3 2.8-5.2 5.4-5.2s4.8 1.9 5.4 5.2M14.4 14.6c.7-.3 1.4-.5 2.2-.5 2.3 0 4.1 1.6 4.7 4.4"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
-  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.6 7.6v5.7l-3.8 1.9v-7.6z"/></symbol>
 </svg>
 
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro-line"><span data-type>We fill your calendar</span><span data-type>with qualified clients.</span></p>
+  <p class="intro-mark"><span class="wm">scal<svg class="wm-d" viewBox="0 0 36 44"><use href="#mark"/></svg></span></p>
+  <p class="intro-count"><span id="intro-n">000</span></p>
+  <p class="intro-foot"><span>Client acquisition for agencies &amp; SaaS</span><span>Pronounced (skayld)</span></p>
+</div>
+
 <header class="nav" id="nav">
-  <nav class="nav-l" aria-label="Main">
-    <a href="#method">The Method</a>
-    <a href="#proof">Proof</a>
-    <a href="#faq">FAQ</a>
+  <a class="nav-logo" href="#top" ><span class="wm" aria-hidden="true">scal<svg class="wm-d" viewBox="0 0 36 44"><use href="#mark"/></svg></span><span class="sr">scalD, back to the top</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#method">Method</a><a href="#get">What you get</a><a href="#proof">Proof</a><a href="#faq">FAQ</a><a href="about.html">About</a>
   </nav>
-  <a class="brand" href="#top" aria-label="scalD, back to top">
-    <span class="wm" aria-hidden="true">scal<svg class="wm-d" viewBox="0 0 36 44"><use href="#mark"/></svg></span>
-    <span class="brand-say">pronounced (skayld)</span>
-  </a>
-  <div class="nav-r"><a class="btn btn-gold btn-call btn-xs" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener"><span class="btn-t">Let's scale</span><span class="btn-i" aria-hidden="true"><svg class="ic"><use href="#i-out"/></svg></span></a></div>
+  <a class="nav-cta" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener">Let's scale<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 </header>
 
-<a class="dock" id="dock" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener"><span class="btn btn-gold btn-call btn-lg"><span class="btn-t">Let's scale</span><span class="btn-i" aria-hidden="true"><svg class="ic"><use href="#i-out"/></svg></span></span></a>
+<a class="dock" id="dock" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener"><span class="btn btn-lg">Let's scale<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
 
-<section class="scene" id="top" aria-label="Introduction">
-  <div class="stage" id="stage">
-    <div class="sky" id="sky" aria-hidden="true">
-      <div class="sky-l sky-dusk" id="sky-dusk"></div>
-      <div class="sky-l sky-night" id="sky-night"></div>
-      <div class="sky-glow" id="sky-glow"></div>
-    </div>
-    <canvas id="city" aria-hidden="true"></canvas>
-    <div class="room" id="room" aria-hidden="true"><svg id="room-svg" preserveAspectRatio="none"></svg><div class="seeds" data-seeds="room" aria-hidden="true"></div></div>
-    <div class="scrim" aria-hidden="true"></div>
+<main id="main">
 
-    <div class="hero" id="hero">
-      <div class="hero-copy" id="hero-copy">
-        <p class="eyebrow">For agencies &amp; SaaS companies</p>
-        <h1 class="hero-h1">
-          <span class="hl"><span class="hl-in">A predictable client acquisition channel.</span></span>
-          <span class="hl"><span class="hl-in">Built for you <span class="hl-gold">to keep.</span></span></span>
-        </h1>
-        <p class="hero-sub">We build you a done-for-you, predictable and reliable acquisition channel you own: your offer, ads, funnel and CRM. So qualified clients come to you, instead of you chasing them.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold btn-call btn-sm" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener"><span class="btn-t">Let's scale</span><span class="btn-i" aria-hidden="true"><svg class="ic"><use href="#i-out"/></svg></span></a>
-          <a class="tlink" href="#method">See the method</a>
+  <!-- 01 the line: a dark office at night, then out through the window and over the city -->
+  <section class="scene ink" id="top" aria-labelledby="hero-t">
+    <div class="stage" id="stage">
+      <canvas class="gl" id="gl" aria-hidden="true"></canvas>
+      <canvas class="city" id="city" aria-hidden="true"></canvas>
+      <div class="room" id="room" aria-hidden="true">
+        <canvas class="refl" id="refl"></canvas>
+        <svg class="room-l" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <defs>
+            <radialGradient id="spilll" cx="1060.0" cy="440.0" r="992.0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#222b3d"/><stop offset=".38" stop-color="#11141b"/><stop offset=".8" stop-color="#08090b"/><stop offset="1" stop-color="#050506"/></radialGradient>
+            <radialGradient id="lampl" cx="64.0" cy="558.0" r="672.0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb877" stop-opacity=".16"/><stop offset=".5" stop-color="#ff9e57" stop-opacity=".05"/><stop offset="1" stop-color="#ff9e57" stop-opacity="0"/></radialGradient>
+            <linearGradient id="jll" x1="0" x2="1"><stop offset="0" stop-color="#07080a"/><stop offset="1" stop-color="#2a3346"/></linearGradient>
+            <linearGradient id="jrl" x1="1" x2="0"><stop offset="0" stop-color="#07080a"/><stop offset="1" stop-color="#2a3346"/></linearGradient>
+            <linearGradient id="hdl" y1="0" y2="1"><stop offset="0" stop-color="#060709"/><stop offset="1" stop-color="#1c2230"/></linearGradient>
+            <linearGradient id="sll" y1="1" y2="0"><stop offset="0" stop-color="#0b0d12"/><stop offset="1" stop-color="#3a4560"/></linearGradient>
+            <linearGradient id="floorl" y1="0" y2="1"><stop offset="0" stop-color="#050506" stop-opacity=".55"/><stop offset="1" stop-color="#030304" stop-opacity=".92"/></linearGradient>
+            <linearGradient id="sheenl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".012"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <filter id="blurl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22.400000000000002"/></filter>
+            <filter id="dofl" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            <mask id="holel"><rect width="1600" height="900" fill="#fff"/><rect x="600" y="70" width="920" height="740" fill="#000"/><rect x="0" y="830" width="1600" height="70" fill="#000"/></mask>
+          </defs>
+          <g mask="url(#holel)"><rect width="1600" height="900" fill="url(#spilll)"/><rect width="1600" height="900" fill="url(#lampl)"/></g>
+          <rect x="0" y="830" width="1600" height="70" fill="url(#floorl)"/>
+          <rect x="0" y="829" width="1600" height="2" fill="#0b0c10"/>
+          <path d="M600 70L1520 70L1480 110L640 110Z" fill="url(#hdl)"/><path d="M600 70L640 110L640 770L600 810Z" fill="url(#jll)"/><path d="M1480 110L1520 70L1520 810L1480 770Z" fill="url(#jrl)"/><path d="M640 770L1480 770L1520 810L600 810Z" fill="url(#sll)"/>
+          <g class="glass">
+            <rect x="640" y="110" width="840" height="660" fill="url(#sheenl)"/>
+            <ellipse cx="774.4" cy="453.2" rx="42.0" ry="29.400000000000002" fill="#ffc48e" opacity=".22" filter="url(#blurl)"/>
+            <ellipse cx="774.4" cy="453.2" rx="10.08" ry="7.56" fill="#ffe2c2" opacity=".35" filter="url(#dofl)"/>
+          </g>
+          <g fill="#040405"><rect x="913" y="110" width="14" height="660"/><rect x="1193" y="110" width="14" height="660"/><rect x="640" y="605" width="840" height="10"/><rect x="640" y="110" width="840" height="6"/><rect x="640" y="763" width="840" height="7"/><rect x="640" y="110" width="6" height="660"/><rect x="1474" y="110" width="6" height="660"/></g>
+          <g fill="#a9bbe6" opacity=".2"><rect x="927" y="110" width="1.3" height="660"/><rect x="1207" y="110" width="1.3" height="660"/><rect x="640" y="615" width="840" height="1.2"/></g>
+          <g filter="url(#dofl)" opacity=".95"><path d="M-40 846 L700 828 L730 900 L-40 900Z" fill="#010102"/><path d="M-40 846 L700 828" stroke="#c9d4f2" stroke-opacity=".12" stroke-width="3" fill="none"/><rect x="230" y="806" width="260" height="18" rx="3" fill="#020203"/><rect x="540" y="782" width="36" height="48" rx="6" fill="#020203"/></g>
+          <circle class="aim" cx="1060" cy="360" r="1" fill="none"/>
+          <circle class="sill" cx="1060.0" cy="830" r="1" fill="none"/>
+        </svg>
+        <svg class="room-p" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <defs>
+            <radialGradient id="spillp" cx="500.0" cy="590.0" r="558.0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#222b3d"/><stop offset=".38" stop-color="#11141b"/><stop offset=".8" stop-color="#08090b"/><stop offset="1" stop-color="#050506"/></radialGradient>
+            <radialGradient id="lampp" cx="36.0" cy="992.0" r="378.0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb877" stop-opacity=".16"/><stop offset=".5" stop-color="#ff9e57" stop-opacity=".05"/><stop offset="1" stop-color="#ff9e57" stop-opacity="0"/></radialGradient>
+            <linearGradient id="jlp" x1="0" x2="1"><stop offset="0" stop-color="#07080a"/><stop offset="1" stop-color="#2a3346"/></linearGradient>
+            <linearGradient id="jrp" x1="1" x2="0"><stop offset="0" stop-color="#07080a"/><stop offset="1" stop-color="#2a3346"/></linearGradient>
+            <linearGradient id="hdp" y1="0" y2="1"><stop offset="0" stop-color="#060709"/><stop offset="1" stop-color="#1c2230"/></linearGradient>
+            <linearGradient id="slp" y1="1" y2="0"><stop offset="0" stop-color="#0b0d12"/><stop offset="1" stop-color="#3a4560"/></linearGradient>
+            <linearGradient id="floorp" y1="0" y2="1"><stop offset="0" stop-color="#050506" stop-opacity=".55"/><stop offset="1" stop-color="#030304" stop-opacity=".92"/></linearGradient>
+            <linearGradient id="sheenp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".012"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <filter id="blurp" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12.6"/></filter>
+            <filter id="dofp" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            <mask id="holep"><rect width="900" height="1600" fill="#fff"/><rect x="136" y="136" width="728" height="908" fill="#000"/><rect x="0" y="1080" width="900" height="520" fill="#000"/></mask>
+          </defs>
+          <g mask="url(#holep)"><rect width="900" height="1600" fill="url(#spillp)"/><rect width="900" height="1600" fill="url(#lampp)"/></g>
+          <rect x="0" y="1080" width="900" height="520" fill="url(#floorp)"/>
+          <rect x="0" y="1079" width="900" height="2" fill="#0b0c10"/>
+          <path d="M136 136L864 136L830 170L170 170Z" fill="url(#hdp)"/><path d="M136 136L170 170L170 1010L136 1044Z" fill="url(#jlp)"/><path d="M830 170L864 136L864 1044L830 1010Z" fill="url(#jrp)"/><path d="M170 1010L830 1010L864 1044L136 1044Z" fill="url(#slp)"/>
+          <g class="glass">
+            <rect x="170" y="170" width="660" height="840" fill="url(#sheenp)"/>
+            <ellipse cx="275.6" cy="606.8" rx="33.0" ry="23.1" fill="#ffc48e" opacity=".22" filter="url(#blurp)"/>
+            <ellipse cx="275.6" cy="606.8" rx="7.92" ry="5.9399999999999995" fill="#ffe2c2" opacity=".35" filter="url(#dofp)"/>
+          </g>
+          <g fill="#040405"><rect x="493" y="170" width="14" height="840"/><rect x="170" y="785" width="660" height="10"/><rect x="170" y="170" width="660" height="6"/><rect x="170" y="1003" width="660" height="7"/><rect x="170" y="170" width="6" height="840"/><rect x="824" y="170" width="6" height="840"/></g>
+          <g fill="#a9bbe6" opacity=".2"><rect x="507" y="170" width="1.3" height="840"/><rect x="170" y="795" width="660" height="1.2"/></g>
+          <circle class="aim" cx="665" cy="480" r="1" fill="none"/>
+          <circle class="sill" cx="500.0" cy="1080" r="1" fill="none"/>
+        </svg>
+      </div>
+      <div class="dip" id="dip" aria-hidden="true"></div>
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="sky-line" id="sky-line">
+        <p class="label" data-hero="1"><span class="label-n">(00)</span>Client acquisition for agencies &amp; SaaS</p>
+        <p class="sky-big" data-hero="2">We fill your calendar <span class="mute">with qualified clients.</span></p>
+      </div>
+
+      <div class="wrap hero-in" id="hero-in">
+        <p class="label" data-hero="1"><span class="label-n">(01)</span>For agencies &amp; SaaS companies</p>
+        <h1 id="hero-t"><span class="ln"><span class="ln-in">A predictable client</span></span>
+          <span class="ln"><span class="ln-in">acquisition channel.</span></span>
+          <span class="ln ln-2"><span class="ln-in">Built for you to keep.<svg class="swash" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="swash-a" pathLength="1" d="M6 21C70 13 150 9 236 10S352 15 394 9"/><path class="swash-b" pathLength="1" d="M62 27C140 20 230 18 330 21"/></svg></span></span></h1>
+        <div class="hero-side" data-hero="2">
+          <p class="hero-sub">We build you a done-for-you, predictable and reliable acquisition channel you own: your offer, ads, funnel and CRM. So qualified clients come to you, instead of you chasing them.</p>
+          <div class="cta">
+            <a class="btn btn-lg" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener">Let's scale<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="tlink" href="#method">See the method</a>
+          </div>
         </div>
-        <p class="hero-note"><svg viewBox="0 0 36 44" aria-hidden="true"><use href="#mark"/></svg><span>Powered by the <span class="nc">SCALD Method</span>.</span></p>
+        <dl class="facts" data-hero="3">
+          <div><dt>Revenue moved</dt><dd>$<span data-count="1.5" data-end="1.5">1.5</span>M</dd></div>
+          <div><dt>Brands scaled</dt><dd><span data-count="9">9</span></dd></div>
+          <div><dt>New Door Investments</dt><dd>+<span data-count="300">300</span>%<small>conversions</small></dd></div>
+          <div><dt>Time to launch</dt><dd>3 weeks<small>offer and funnel first</small></dd></div>
+        </dl>
       </div>
-      <p class="hero-hint" aria-hidden="true"><span class="hint-line"></span>Scroll to look outside</p>
-    </div>
-
-    <p class="scene-line" id="scene-line"><span class="ln"><span>We fill your calendar</span></span> <span class="ln"><span>with qualified clients.</span></span></p>
-  </div>
-</section>
-
-<main class="after" id="main">
-  <div class="seeds seeds-page" data-seeds="page" aria-hidden="true"></div>
-
-  <section class="pain" id="problem" aria-labelledby="pain-t">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="pain-t"><span class="ln"><span>Sound familiar?</span></span></h2>
-        <p class="rv-f">Most agencies and SaaS founders hit the same three walls when they try to grow.</p>
-      </div>
-      <div class="pains">
-        <article class="pc rv">
-          <div class="pc-top"><span class="pc-ic"><svg class="ic"><use href="#i-ref"/></svg></span><span class="pc-n">01</span></div>
-          <h3>“Referrals are great until they stop.”</h3>
-          <p class="pc-d">You can't turn them up when you need more clients. So your pipeline swings with whoever happens to mention you.</p>
-        </article>
-        <article class="pc rv">
-          <div class="pc-top"><span class="pc-ic"><svg class="ic"><use href="#i-mail"/></svg></span><span class="pc-n">02</span></div>
-          <h3>“Cold email and DMs are getting ignored.”</h3>
-          <p class="pc-d">Outbound keeps getting harder. Inboxes are crowded, and nobody owes a stranger a reply.</p>
-        </article>
-        <article class="pc rv">
-          <div class="pc-top"><span class="pc-ic"><svg class="ic"><use href="#i-funnel"/></svg></span><span class="pc-n">03</span></div>
-          <h3>“You tried ads and got junk leads.”</h3>
-          <p class="pc-d">Most agencies optimize for cheap leads, not qualified buyers. So your calendar fills with people who were never going to buy.</p>
-        </article>
-      </div>
+      <p class="hint" id="hint" aria-hidden="true"><span></span>Scroll to fly in</p>
     </div>
   </section>
 
-  <section class="method" id="method" aria-labelledby="method-t">
+  <!-- 02 the problem -->
+  <section class="pain paper" id="problem" aria-labelledby="pain-t">
     <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="method-t"><span class="ln"><span>The <span class="nc">SCALD</span> Method.</span></span></h2>
-        <p class="rv-f">Five floors, built in order. Each one carries the one above it, and you own the whole building.</p>
+      <div class="head" data-rv>
+        <p class="label"><span class="label-n">(02)</span>The problem</p>
+        <h2 id="pain-t">Sound familiar? <span class="mute">Three walls, every time.</span></h2>
+        <p class="head-p">Most agencies and SaaS founders hit the same three walls when they try to grow.</p>
       </div>
-      <div class="method-grid">
-        <div class="tower-col" aria-hidden="true">
-          <div class="tower" id="tower">
-            <div class="tw-top"><span class="tw-mast"></span><span class="tw-b tw-crown"><svg viewBox="0 0 36 44"><use href="#mark"/></svg></span></div>
-            <div class="tw-b tw-fl" data-f="5"><span class="tw-l">D</span><span class="tw-win"></span></div>
-            <div class="tw-b tw-fl" data-f="4"><span class="tw-l">L</span><span class="tw-win"></span></div>
-            <div class="tw-b tw-fl" data-f="3"><span class="tw-l">A</span><span class="tw-win"></span></div>
-            <div class="tw-b tw-fl" data-f="2"><span class="tw-l">C</span><span class="tw-win"></span></div>
-            <div class="tw-b tw-fl" data-f="1"><span class="tw-l">S</span><span class="tw-win"></span></div>
-            <div class="tw-b tw-lobby"><span class="tw-door"></span></div>
+      <ol class="walls">
+        <li class="wall-row" data-rv><span class="wall-n">01</span><h3>“Referrals are great until they stop.”</h3><p>You can't turn them up when you need more clients. So your pipeline swings with whoever happens to mention you.</p></li>
+        <li class="wall-row" data-rv><span class="wall-n">02</span><h3>“Cold email and DMs are getting ignored.”</h3><p>Outbound keeps getting harder. Inboxes are crowded, and nobody owes a stranger a reply.</p></li>
+        <li class="wall-row" data-rv><span class="wall-n">03</span><h3>“You tried ads and got junk leads.”</h3><p>Most agencies optimize for cheap leads, not qualified buyers. So your calendar fills with people who were never going to buy.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 the method -->
+  <section class="method ink" id="method" aria-labelledby="method-t">
+    <div class="wrap">
+      <div class="head" data-rv>
+        <p class="label"><span class="label-n">(03)</span>The method</p>
+        <h2 id="method-t">The <span class="nc">SCALD</span> Method. <span class="mute">Five floors, built in order.</span></h2>
+        <p class="head-p">Each one carries the one above it, and you own the whole building.</p>
+      </div>
+      <div class="method-in">
+        <div class="bld-col" aria-hidden="true">
+          <div class="bld" id="bld">
+            <canvas class="tw-c" id="tw-c"></canvas>
+            <div class="tw-dark" id="tw-dark"></div>
+            <div class="tw-line" id="tw-line"><span id="tw-lab">Ground floor</span></div>
+            <p class="bld-big" id="bld-big">S</p>
           </div>
         </div>
-        <ol class="fsteps">
-          <li class="fstep" data-f="1"><span class="fs-l" aria-hidden="true">S</span><div class="fs-body">
-            <p class="fs-k">Floor 01</p><h3>Sharpen</h3>
-            <p class="fs-d">We pinpoint your best buyer and build one clear offer around one pain, one promise and a guarantee you can stand behind.</p></div></li>
-          <li class="fstep" data-f="2"><span class="fs-l" aria-hidden="true">C</span><div class="fs-body">
-            <p class="fs-k">Floor 02</p><h3>Construct</h3>
-            <p class="fs-d">We build your funnel, qualification quiz, CRM and email + text follow-up, so only qualified buyers reach your calendar.</p></div></li>
-          <li class="fstep" data-f="3"><span class="fs-l" aria-hidden="true">A</span><div class="fs-body">
-            <p class="fs-k">Floor 03</p><h3>Attract</h3>
-            <p class="fs-d">We launch Meta ads that call out your exact buyer. The creative does the targeting, so the wrong people scroll past.</p></div></li>
-          <li class="fstep" data-f="4"><span class="fs-l" aria-hidden="true">L</span><div class="fs-body">
-            <p class="fs-k">Floor 04</p><h3>Learn</h3>
-            <p class="fs-d">We train the system on qualified bookings only, not clicks or form fills, so Meta keeps finding more buyers like your best ones.</p></div></li>
-          <li class="fstep" data-f="5"><span class="fs-l" aria-hidden="true">D</span><div class="fs-body">
-            <p class="fs-k">Floor 05</p><h3>Double down</h3>
-            <p class="fs-d">We scale what's working and turn up spend on winning ads, so booked calls become predictable.</p></div></li>
+        <ol class="floors">
+          <li class="floor" data-f="1" data-l="S"><span class="floor-n">Floor 01</span><h3>Sharpen</h3><p>We pinpoint your best buyer and build one clear offer around one pain, one promise and a guarantee you can stand behind.</p></li>
+          <li class="floor" data-f="2" data-l="C"><span class="floor-n">Floor 02</span><h3>Construct</h3><p>We build your funnel, qualification quiz, CRM and email + text follow-up, so only qualified buyers reach your calendar.</p></li>
+          <li class="floor" data-f="3" data-l="A"><span class="floor-n">Floor 03</span><h3>Attract</h3><p>We launch Meta ads that call out your exact buyer. The creative does the targeting, so the wrong people scroll past.</p></li>
+          <li class="floor" data-f="4" data-l="L"><span class="floor-n">Floor 04</span><h3>Learn</h3><p>We train the system on qualified bookings only, not clicks or form fills, so Meta keeps finding more buyers like your best ones.</p></li>
+          <li class="floor" data-f="5" data-l="D"><span class="floor-n">Floor 05</span><h3>Double down</h3><p>We scale what's working and turn up spend on winning ads, so booked calls become predictable.</p></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <section class="get" id="get" aria-labelledby="get-t">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="get-t"><span class="ln"><span>What you get.</span></span></h2>
-        <p class="rv-f">Everything the channel needs to run, built inside your own accounts and handed to you.</p>
+  <!-- 04 what you get -->
+  <section class="get paper" id="get" aria-labelledby="get-t">
+    <div class="wrap get-in">
+      <div class="head" data-rv>
+        <p class="label"><span class="label-n">(04)</span>What you get</p>
+        <h2 id="get-t">What you get. <span class="mute">All of it yours.</span></h2>
+        <p class="head-p">Everything the channel needs to run, built inside your own accounts and handed to you.</p>
       </div>
-      <ul class="kit">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Offer and messaging</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Meta ad creatives (statics + video scripts)</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Landing page + qualification quiz</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>CRM with automations</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Email + text follow-up</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Retargeting</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Pixel + conversion tracking</span></li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Reporting</span></li>
-        <li class="kit-own"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Full ownership of everything</span></li>
-      </ul>
+      <div class="sheet" data-rv>
+        <p class="sheet-top"><span>The build</span><span>Handed over in your name</span></p>
+        <ol class="sheet-list">
+          <li>Offer and messaging</li>
+          <li>Meta ad creatives (statics + video scripts)</li>
+          <li>Landing page + qualification quiz</li>
+          <li>CRM with automations</li>
+          <li>Email + text follow-up</li>
+          <li>Retargeting</li>
+          <li>Pixel + conversion tracking</li>
+          <li>Reporting</li>
+        </ol>
+        <p class="sheet-own"><span class="sheet-k">Full ownership of everything</span><span>Your ad account, your pixel, your funnel. Nothing disappears when we're done.</span></p>
+      </div>
     </div>
   </section>
 
-  <section class="proof" id="proof" aria-labelledby="proof-t">
+  <!-- 05 proof -->
+  <section class="proof ink" id="proof" aria-labelledby="proof-t">
     <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="proof-t"><span class="ln"><span>Who's in the building.</span></span></h2>
-        <p class="rv-f">Nine brands, B2B and B2C. Here's what the machine has moved so far.</p>
+      <div class="head" data-rv>
+        <p class="label"><span class="label-n">(05)</span>Proof</p>
+        <h2 id="proof-t">Who's in the building.</h2>
+        <p class="head-p">Nine brands, B2B and B2C. Here's what the machine has moved so far.</p>
       </div>
-      <div class="stats">
-        <div class="stat"><span class="stat-n" data-count="1.5" data-dec="1" data-pre="$" data-suf="M">$1.5M</span><span class="stat-l">revenue moved for B2B and B2C companies</span></div>
-        <div class="stat"><span class="stat-n" data-count="9">9</span><span class="stat-l">brands scaled</span></div>
-        <div class="stat"><span class="stat-n" data-count="300" data-pre="+" data-suf="%">+300%</span><span class="stat-l">conversions for New Door Investments</span></div>
-      </div>
+      <dl class="stats">
+        <div data-rv><dt>revenue moved for B2B and B2C companies</dt><dd>$<span data-count="1.5" data-end="1.5">1.5</span>M</dd></div>
+        <div data-rv><dt>brands scaled</dt><dd><span data-count="9">9</span></dd></div>
+        <div data-rv><dt>conversions for New Door Investments</dt><dd>+<span data-count="300">300</span>%</dd></div>
+      </dl>
 
-      <article class="pent rv" aria-labelledby="pent-t">
-        <div class="pent-lights" aria-hidden="true"></div>
-        <div class="pent-grid">
-          <div class="pent-a">
-            <p class="pent-tag"><span class="pent-dot" aria-hidden="true"></span>Featured · Meta ads</p>
-            <img class="pent-logo" src="assets/logos/light/newdoor.webp" alt="" style="height:56px">
-            <h3 id="pent-t">New Door Investments</h3>
-            <p class="pent-res">+300% conversions</p>
-          </div>
-          <div class="pent-b">
-            <p class="fd-meta">One of the biggest land development companies in Texas. <a href="https://newdoorinvestments.net" target="_blank" rel="noopener">newdoorinvestments.net</a></p>
-            <ul class="fd-list">
-              <li>Ran Meta ad campaigns to bring in qualified leads</li>
-              <li>Placed setters and closers into their team</li>
-              <li>Repositioned the offer to attract the right buyers easily</li>
-              <li>Built out the CRM to make sure every lead was organized, nurtured, followed up with and retargeted</li>
-              <li>Gave them the entire system to use as their primary way to get buyers</li>
-            </ul>
-          </div>
+      <article class="case" aria-labelledby="case-t" data-rv>
+        <div class="case-a">
+          <p class="case-top"><span>Case 01</span><span>Meta ads</span></p>
+          <img class="case-logo" src="assets/logos/newdoor.webp" alt="" width="160" height="56">
+          <h3 id="case-t">New Door Investments</h3>
+          <p class="case-meta">One of the biggest land development companies in Texas. <a href="https://newdoorinvestments.net" target="_blank" rel="noopener">newdoorinvestments.net</a></p>
+          <p class="case-res"><span>+300%</span> conversions</p>
         </div>
+        <ol class="case-list">
+          <li>Ran Meta ad campaigns to bring in qualified leads</li>
+          <li>Placed setters and closers into their team</li>
+          <li>Repositioned the offer to attract the right buyers easily</li>
+          <li>Built out the CRM to make sure every lead was organized, nurtured, followed up with and retargeted</li>
+          <li>Gave them the entire system to use as their primary way to get buyers</li>
+        </ol>
       </article>
-
-      <p class="dir-label rv"><span class="rv-f">Brands we've helped grow</span></p>
     </div>
+
     <div class="roll" aria-label="Brands we've worked with">
+      <p class="wrap roll-label label"><span class="label-n">(05.1)</span>Brands we've helped grow</p>
       <div class="roll-mask">
         <ul class="track" id="track">
-          <li class="lg"><img src="assets/logos/light/newdoor.webp" alt="New Door Investments" style="height:48px"></li>
-          <li class="lg"><img src="assets/logos/light/wix.svg" alt="Wix" style="height:24px"></li>
-          <li class="lg"><img src="assets/logos/light/spiderbug.webp" alt="Spiderbug.ai" style="height:22px"></li>
-          <li class="lg"><img src="assets/logos/light/khyzr.svg" alt="Khyzr" style="height:38px"></li>
-          <li class="lg"><img src="assets/logos/belan.webp" alt="" style="height:36px"><span class="lg-name">Belan AI</span></li>
-          <li class="lg"><img src="assets/logos/light/habibi.svg" alt="Habibi NY" style="height:26px"></li>
-          <li class="lg"><img src="assets/logos/light/nufit.webp" alt="The Nu Fit Ummah" style="height:54px"></li>
-          <li class="lg"><img src="assets/logos/light/mayfair.svg" alt="Mayfair Garden" style="height:46px"></li>
-          <li class="lg"><img src="assets/logos/closed.webp" alt="" style="height:38px"><span class="lg-closed">CLOSED</span></li>
+          <li class="lg"><img src="assets/logos/light/newdoor.webp" alt="New Door Investments" style="height:44px"></li>
+          <li class="lg"><img src="assets/logos/light/wix.svg" alt="Wix" style="height:22px"></li>
+          <li class="lg"><img src="assets/logos/light/spiderbug.webp" alt="Spiderbug.ai" style="height:20px"></li>
+          <li class="lg"><img src="assets/logos/light/khyzr.svg" alt="Khyzr" style="height:34px"></li>
+          <li class="lg"><img src="assets/logos/belan.webp" alt="" style="height:32px"><span class="lg-name">Belan AI</span></li>
+          <li class="lg"><img src="assets/logos/light/habibi.svg" alt="Habibi NY" style="height:24px"></li>
+          <li class="lg"><img src="assets/logos/light/nufit.webp" alt="The Nu Fit Ummah" style="height:48px"></li>
+          <li class="lg"><img src="assets/logos/light/mayfair.svg" alt="Mayfair Garden" style="height:42px"></li>
+          <li class="lg"><img src="assets/logos/closed.webp" alt="" style="height:32px"><span class="lg-name lg-closed">CLOSED</span></li>
         </ul>
       </div>
-      <button class="pp" id="pp" type="button" aria-label="Pause the logos"></button>
+      <button class="pp" id="pp" type="button">Pause</button>
     </div>
   </section>
 
-  <section class="why" id="why" aria-labelledby="why-t">
-    <div class="wrap why-grid">
-      <figure class="why-photo">
+  <!-- 06 why -->
+  <section class="why paper" id="why" aria-labelledby="why-t">
+    <div class="wrap why-in">
+      <figure class="why-photo" data-rv>
         <img src="assets/founders.webp" alt="Ismail Ali and Nizal Dawood, the co-founders of scalD" loading="lazy" decoding="async" width="900" height="1600">
-        <figcaption>Ismail Ali and Nizal Dawood, co-founders</figcaption>
+        <figcaption><span>Co-founders</span>Ismail Ali and Nizal Dawood</figcaption>
       </figure>
-      <div class="why-copy rv">
-        <h2 id="why-t"><span class="ln"><span>Why <span class="nc">scalD</span>.</span></span></h2>
-        <ul class="whys">
-          <li class="rv-f"><span class="why-n">01</span><div><h3>You own it.</h3><p>Your ad account, your pixel, your funnel. Nothing disappears when we're done.</p></div></li>
-          <li class="rv-f"><span class="why-n">02</span><div><h3>Qualified calls, not cheap leads.</h3><p>Every ad and every quiz is built to filter, so the people who book are people who can buy.</p></div></li>
-          <li class="rv-f"><span class="why-n">03</span><div><h3>Built for agencies and SaaS.</h3><p>We know how your buyers think, and what they need to hear before they book.</p></div></li>
-          <li class="rv-f"><span class="why-n">04</span><div><h3>Partner, not vendor.</h3><p>We're in your numbers with you, not sending a report and disappearing.</p></div></li>
-        </ul>
-        <a class="tlink rv-f" href="about.html">Meet the founders</a>
+      <div class="why-copy">
+        <div class="head" data-rv>
+          <p class="label"><span class="label-n">(06)</span>Why us</p>
+          <h2 id="why-t">Why <span class="nc">scalD</span>.</h2>
+        </div>
+        <ol class="whys">
+          <li data-rv><span class="whys-n">01</span><div><h3>You own it.</h3><p>Your ad account, your pixel, your funnel. Nothing disappears when we're done.</p></div></li>
+          <li data-rv><span class="whys-n">02</span><div><h3>Qualified calls, not cheap leads.</h3><p>Every ad and every quiz is built to filter, so the people who book are people who can buy.</p></div></li>
+          <li data-rv><span class="whys-n">03</span><div><h3>Built for agencies and SaaS.</h3><p>We know how your buyers think, and what they need to hear before they book.</p></div></li>
+          <li data-rv><span class="whys-n">04</span><div><h3>Partner, not vendor.</h3><p>We're in your numbers with you, not sending a report and disappearing.</p></div></li>
+        </ol>
+        <a class="tlink" href="about.html" data-rv>Meet the founders</a>
       </div>
     </div>
   </section>
 
-  <section class="faq" id="faq" aria-labelledby="faq-t">
-    <div class="wrap faq-grid">
-      <div class="sec-head faq-head rv">
-        <h2 id="faq-t"><span class="ln"><span>Questions.</span></span></h2>
-        <p class="rv-f">Short, honest answers. Anything else, ask us on the call.</p>
+  <!-- 07 questions -->
+  <section class="faq ink" id="faq" aria-labelledby="faq-t">
+    <div class="wrap faq-in">
+      <div class="head" data-rv>
+        <p class="label"><span class="label-n">(07)</span>Questions</p>
+        <h2 id="faq-t">Questions.</h2>
+        <p class="head-p">Short, honest answers. Anything else, ask us on the call.</p>
       </div>
-      <div class="qa">
-        <details class="q"><summary><span class="q-t">What's the goal of this?</span><span class="q-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-          <div class="q-a"><p>We build you a predictable client acquisition channel. You focus on taking the sales calls and scaling.</p></div></details>
-        <details class="q"><summary><span class="q-t">Why Meta and not LinkedIn?</span><span class="q-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-          <div class="q-a"><p>Your buyers are on Instagram and Facebook every day, not only when they're at their desk. Reaching them there usually costs a lot less than LinkedIn, and once the system learns what a qualified booking looks like, Meta gets very good at finding more people like them.</p></div></details>
-        <details class="q"><summary><span class="q-t">What do I actually own?</span><span class="q-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-          <div class="q-a"><p>Everything we build: the ad account, the pixel and its data, the landing page and quiz, the CRM and its automations, and every creative. It's set up in your name from day one, so if we ever part ways, it all stays with you.</p></div></details>
-        <details class="q"><summary><span class="q-t">How fast can we launch?</span><span class="q-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-          <div class="q-a"><p>Within the first 3 weeks. The offer and the funnel come first, so the ads have something worth sending people to.</p></div></details>
-        <details class="q"><summary><span class="q-t">What if I don't have an offer yet?</span><span class="q-ic" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-          <div class="q-a"><p>That's the part most people get stuck on, and it's where this helps most. You answer questions about who you help and what you sell, and <span class="nc">scalD</span> builds the promise, the guarantee and the pricing around it.</p></div></details>
+      <div class="qa" data-rv>
+        <details><summary>What's the goal of this?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>We build you a predictable client acquisition channel. You focus on taking the sales calls and scaling.</p></details>
+        <details><summary>Why Meta and not LinkedIn?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Your buyers are on Instagram and Facebook every day, not only when they're at their desk. Reaching them there usually costs a lot less than LinkedIn, and once the system learns what a qualified booking looks like, Meta gets very good at finding more people like them.</p></details>
+        <details><summary>What do I actually own?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Everything we build: the ad account, the pixel and its data, the landing page and quiz, the CRM and its automations, and every creative. It's set up in your name from day one, so if we ever part ways, it all stays with you.</p></details>
+        <details><summary>How fast can we launch?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Within the first 3 weeks. The offer and the funnel come first, so the ads have something worth sending people to.</p></details>
+        <details><summary>What if I don't have an offer yet?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>That's the part most people get stuck on, and it's where this helps most. You answer questions about who you help and what you sell, and <span class="nc">scalD</span> builds the promise, the guarantee and the pricing around it.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="finale" id="book" aria-labelledby="fin-t" data-nodock>
-    <canvas id="skyline" aria-hidden="true"></canvas>
-    <div class="wrap rv">
-      <h2 id="fin-t"><span class="ln"><span>Ready to stop</span></span><span class="ln"><span>chasing clients?</span></span></h2>
-      <p class="rv-f">One call. We'll look at your offer and your numbers, and show you what your channel would look like.</p>
-      <div class="rv-f"><a class="btn btn-gold btn-call" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener"><span class="btn-t">Let's scale</span><span class="btn-i" aria-hidden="true"><svg class="ic"><use href="#i-out"/></svg></span></a></div>
+  <!-- 08 the call -->
+  <section class="final paper" id="book" aria-labelledby="fin-t" data-nodock>
+    <div class="wrap">
+      <p class="label" data-rv><span class="label-n">(08)</span>One call</p>
+      <h2 id="fin-t" data-rv>Ready to stop <span class="final-l2 mute">chasing clients?</span></h2>
+      <div class="final-row" data-rv>
+        <p class="final-p">One call. We'll look at your offer and your numbers, and show you what your channel would look like.</p>
+        <a class="btn btn-lg" href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener">Let's scale<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <footer class="foot" data-nodock>
+  <footer class="foot ink" data-nodock>
     <div class="wrap foot-in">
-      <div>
-        <span class="wm" aria-label="scalD">scal<svg class="wm-d" viewBox="0 0 36 44" aria-hidden="true"><use href="#mark"/></svg></span>
-        <p class="foot-say">pronounced (skayld)</p>
+      <p class="foot-mark" aria-hidden="true">scal<svg class="wm-d" viewBox="0 0 36 44"><use href="#mark"/></svg></p>
+      <div class="foot-row">
+        <p class="foot-tag">Pronounced (skayld).</p>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#method">The Method</a><a href="#proof">Proof</a><a href="#faq">FAQ</a><a href="about.html">About</a><a href="/closed/">Closed</a>
+          <a href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener">Let's scale</a>
+        </nav>
       </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="#method">The Method</a>
-        <a href="#proof">Proof</a>
-        <a href="#faq">FAQ</a>
-        <a href="about.html">About</a>
-        <a href="https://calendar.app.google/tUtMJa1PZaKr5hzX6" target="_blank" rel="noopener">Let's scale</a>
-      </nav>
-      <p class="foot-copy">© 2026 <span class="nc">scalD</span> LLC.</p>
+      <p class="foot-legal">© 2026 <span class="nc">scalD</span> LLC.</p>
     </div>
   </footer>
 </main>
