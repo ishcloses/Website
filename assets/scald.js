@@ -41,7 +41,7 @@
     pp.addEventListener('click', function () { paused = !paused; track.classList.toggle('paused', paused); pp.textContent = paused ? 'Play' : 'Pause'; });
   } else if (pp) { pp.remove(); }
 
-  /* one animation clock for the whole page, so smooth scrolling and the 3D camera move in the same frame */
+  /* one animation clock for the whole page, so everything moves in the same frame */
   var tickers = [], ticking = false;
   var addTick = function (fn, first) {
     if (first) tickers.unshift(fn); else tickers.push(fn);
@@ -106,7 +106,7 @@
   var smooth = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   var animate = !reduced && root.classList.contains('fx');
 
-  /* ---------- 01 the hero: a week in your calendar. Your own meetings are there; as you scroll, booked calls
+  /* ---------- 01 the hero: a week in your calendar. Your own meetings are there; as you scroll, booked jobs
      drop into the gaps one by one until the week is full ---------- */
   var scene = $('.scene'), stage = $('#stage'), heroIn = $('#hero-in');
   var heroShown = false, onHeroShow = [];
@@ -116,16 +116,16 @@
     var body = $('.cal-body', cal), out = $('#cal-n'), state = $('#cal-st'), toast = $('#cal-toast');
     var tMain = toast && $('b', toast), tSub = toast && $('small', toast);
     var H0 = 9, H1 = 18, DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-    /* [day, start hour, length in hours, title, where it came from, who booked] (an example week) */
-    var OWN = [[0, 9, 1, 'Team stand-up'], [0, 12.5, 1, 'Lunch'], [1, 9.5, 1.5, 'Deep work'], [1, 13, 1, 'Lunch'], [2, 9, .5, 'Stand-up'],
-      [2, 12.5, 1, 'Lunch'], [3, 9, 1, 'Weekly planning'], [3, 12.5, 1, 'Lunch'], [3, 15, 1, 'Content review'], [4, 9, 1, 'Ops sync'],
-      [4, 12, 1, 'Lunch'], [4, 16.5, 1, 'Week wrap-up']];
-    var BOOK = [[1, 11.5, .5, 'Discovery call', 'Meta ads', 'Jimmy'], [3, 10.5, 1, 'Strategy call', 'Meta ads', 'Eliana'], [0, 15, .5, 'Discovery call', 'Lead form', 'Victoria'],
-      [2, 14, 1, 'Strategy call', 'Meta ads', 'Mike'], [4, 10.5, .5, 'Discovery call', 'Retargeting', 'John'], [0, 10.5, 1, 'Strategy call', 'Meta ads', 'Sofia'],
-      [2, 10, .5, 'Discovery call', 'Meta ads', 'Marcus'], [3, 14, .5, 'Discovery call', 'Funnel', 'Priya'], [1, 15, 1, 'Strategy call', 'Meta ads', 'Daniel'],
-      [4, 13.5, 1, 'Strategy call', 'Retargeting', 'Hannah'], [2, 16, .5, 'Discovery call', 'Meta ads', 'Omar'], [0, 16.5, .5, 'Discovery call', 'Lead form', 'Grace'],
-      [3, 16.5, 1, 'Strategy call', 'Meta ads', 'Leo'], [1, 16.5, .5, 'Discovery call', 'Funnel', 'Chloe'], [4, 15, .5, 'Discovery call', 'Meta ads', 'Ethan'],
-      [2, 11.5, .5, 'Discovery call', 'Retargeting', 'Maya'], [0, 14, .5, 'Discovery call', 'Meta ads', 'Noah']];
+    /* [day, start hour, length in hours, title, who booked] (an example week) */
+    var OWN = [[0, 9, 1, 'Crew meeting'], [0, 12.5, 1, 'Lunch'], [1, 9.5, 1.5, 'Site visit'], [1, 13, 1, 'Lunch'], [2, 9, .5, 'Crew check-in'],
+      [2, 12.5, 1, 'Lunch'], [3, 9, 1, 'Supply run'], [3, 12.5, 1, 'Lunch'], [3, 15, 1, 'Site visit'], [4, 9, 1, 'Crew meeting'],
+      [4, 12, 1, 'Lunch'], [4, 16.5, 1, 'Payroll']];
+    var BOOK = [[1, 11.5, .5, 'Roof repair', 'Jimmy'], [3, 10.5, 1, 'Kitchen remodel', 'Eliana'], [0, 15, .5, 'AC install', 'Victoria'],
+      [2, 14, 1, 'Roof replacement', 'Mike'], [4, 10.5, .5, 'Window install', 'John'], [0, 10.5, 1, 'Solar install', 'Sofia'],
+      [2, 10, .5, 'Furnace install', 'Marcus'], [3, 14, .5, 'Window install', 'Priya'], [1, 15, 1, 'Pool build', 'Daniel'],
+      [4, 13.5, 1, 'Bathroom remodel', 'Hannah'], [2, 16, .5, 'AC install', 'Omar'], [0, 16.5, .5, 'Roof repair', 'Grace'],
+      [3, 16.5, 1, 'Solar install', 'Leo'], [1, 16.5, .5, 'Window install', 'Chloe'], [4, 15, .5, 'Furnace install', 'Ethan'],
+      [2, 11.5, .5, 'Roof repair', 'Maya'], [0, 14, .5, 'AC install', 'Noah']];
     var now = new Date(), wd = now.getDay(), today = wd >= 1 && wd <= 5 ? wd - 1 : 2;
     var monday = new Date(now); monday.setDate(now.getDate() - ((wd + 6) % 7));
     var fmt = function (h) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60); return ((hh + 11) % 12 + 1) + ':' + (mm < 10 ? '0' : '') + mm + (hh >= 12 ? ' PM' : ' AM'); };
@@ -141,7 +141,7 @@
     body.appendChild(gut);
     var cols = DAY.map(function () { var c = mk('div', 'cal-col'); body.appendChild(c); return c; });
     var ev = function (cls, b) {
-      var e = mk('div', 'ev ' + cls + (b[2] < 1 ? ' short' : '')), who = b[5];
+      var e = mk('div', 'ev ' + cls + (b[2] < 1 ? ' short' : '')), who = b[4];
       e.appendChild(mk('b', 'ev-t', who || b[3])); e.appendChild(mk('b', 'ev-ts', who || b[3].split(' ')[0]));
       e.appendChild(mk('span', 'ev-m', who && b[2] < 1 ? fmt(b[1]).replace(/ [AP]M$/, '') : fmt(b[1])));
       e.style.top = pct(b[1]); e.style.height = 'calc(' + (b[2] / (H1 - H0) * 100).toFixed(3) + '% - 3px)';
@@ -159,8 +159,8 @@
       for (var i = 0; i < N; i++) calls[i].classList.toggle('on', i < n);
       if (animate && toast && shown >= 0 && n > shown) {
         var b = BOOK[n - 1];
-        tMain.textContent = n === N ? 'Your week is fully booked' : 'New call booked';
-        tSub.textContent = b[5] + ' · ' + b[3] + ' · ' + DAY[b[0]] + ' ' + fmt(b[1]);
+        tMain.textContent = n === N ? 'Your week is fully booked' : 'New job booked';
+        tSub.textContent = b[4] + ' · ' + b[3] + ' · ' + DAY[b[0]] + ' ' + fmt(b[1]);
         toast.classList.add('on'); clearTimeout(hideT);
         hideT = setTimeout(function () { toast.classList.remove('on'); }, n === N ? 3200 : 1700);
       }
@@ -190,20 +190,22 @@
     });
   })();
 
-  /* ---------- 03 the SCALD Method: a real tower; the floors light from the ground up as you read each step ---------- */
+  /* ---------- 03 the SCALD Method: a real tower that lights from the ground up as you read each step ---------- */
   var floors = $$('.floor'), big = $('#bld-big'), lit = -1;
   var twc = $('#tw-c'), twDark = $('#tw-dark'), twLine = $('#tw-line'), twLab = $('#tw-lab'), bld = $('#bld');
   var BASE = .72, TOP = .1, twBox = null, twSeq = null, twF = 0;
   var place = function () {                  // put the line where the reached floor is on the real building
     if (!twBox || !bld) return;
     var n = Math.max(lit, 0), frac = n >= 5 ? TOP - .04 : BASE - (n / 5) * (BASE - TOP);
-    bld.style.setProperty('--lvl', (twBox.dy + frac * twBox.dh).toFixed(1) + 'px');
+    var y = twBox.dy + frac * twBox.dh, H = bld.clientHeight;
+    if (innerWidth < 980) y = H * .92 - (H * .92 - 40) * n / 5;   // the short phone picture crops the tower, so climb the part you can see
+    bld.style.setProperty('--lvl', y.toFixed(1) + 'px');
   };
   var light = function (n) {
     if (n === lit) return;
     lit = n;
     floors.forEach(function (f, i) { f.classList.toggle('on', i + 1 === n); f.classList.toggle('done', i + 1 < n); });
-    if (twLab) twLab.textContent = n ? 'Floor 0' + n + ' · ' + $('h3', floors[n - 1]).textContent : 'Ground floor';
+    if (twLab) twLab.textContent = n ? 'Step ' + n + ' · ' + $('h3', floors[n - 1]).textContent : 'Start';
     place();
     if (big && n) {
       big.textContent = floors[n - 1].getAttribute('data-l');
@@ -225,7 +227,7 @@
     addEventListener('resize', function () { twBox = null; });
   }
   if (floors.length) jobs.push(function () {
-    var mid = vh() * (innerWidth < 980 ? .74 : .55), n = 0;
+    var mid = vh() * (innerWidth < 980 ? .62 : .55), n = 0;
     floors.forEach(function (f, i) { if (f.getBoundingClientRect().top < mid) n = i + 1; });
     light(n);
   });
@@ -248,7 +250,7 @@
         var t = line.textContent; line.textContent = '';
         t.split('').forEach(function (c) { var i = doc.createElement('i'); i.textContent = c; line.appendChild(i); chars.push(i); });
       });
-      var n = $('#intro-n'), t0 = performance.now(), TYPE = 1300, TOTAL = 2300, done = false;
+      var n = $('#intro-n'), t0 = performance.now(), TYPE = 900, TOTAL = 1500, done = false;
       var finish = function () {
         if (done) return; done = true;
         chars.forEach(function (c) { c.classList.add('on'); });
