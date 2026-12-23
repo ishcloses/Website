@@ -381,3 +381,5 @@ body:not([data-page="home"]) .foot-in{gap:14px}
   .wall-tools .wall-pp{display:none}
   .dock,.qz-bar i,.nav,.btn,.btn .ic{transition:none}
 }
+/* ladder and contract are both dark now: a hairline keeps them apart */
+.ladder + .contract{box-shadow:inset 0 1px 0 var(--line)}

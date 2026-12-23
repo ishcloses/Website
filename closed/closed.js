@@ -186,10 +186,9 @@ var QUESTIONS = [
   }
   if (tick()) (function loop() { setTimeout(function () { if (tick()) loop(); }, 1000 - Date.now() % 1000 + 5); })();
 
-  /* ---------- student wins: columns that keep scrolling, each student's story in order ---------- */
+  /* ---------- student wins: columns that keep scrolling, strongest proof first ---------- */
   var wins = []; try { wins = JSON.parse($('#wins-data').textContent); } catch (e) { }
   var wall = $('#wall'), wallPP = $('#wall-pp'), layoutKey = '';
-  var MAIN = ['Shahzeb', 'Muzz', 'Ibrahim', 'Omar'];
   function card(w, dup) {
     var alt = dup ? '' : esc('Screenshot: ' + w.student + ', ' + w.stage + '. ' + w.line);
     return '<article class="wc"' + (dup ? ' aria-hidden="true"' : '') + '>' +
@@ -200,9 +199,23 @@ var QUESTIONS = [
     if (!wall || !wins.length) return;
     var desk = matchMedia('(min-width: 900px)').matches, key = desk ? 'd' : 'm';
     if (key === layoutKey) return; layoutKey = key;
-    var by = function (names) { return wins.filter(function (w) { return names.indexOf(w.student) > -1 || (names.indexOf('more') > -1 && MAIN.indexOf(w.student) < 0); }); };
-    var cols = desk ? [by(['Shahzeb']), by(['Muzz']), by(['Ibrahim', 'more']), by(['Omar'])] : [by(['Shahzeb', 'Ibrahim', 'more']), by(['Muzz', 'Omar'])];
-    var speeds = desk ? [28, 33, 30, 36] : [25, 30];
+    /* the list is ranked, strongest first: each card goes to the shortest column, so every column opens on the best proof */
+    var n = desk ? 4 : 2, cols = [], tall = [];
+    for (var c = 0; c < n; c++) { cols.push([]); tall.push(0); }
+    wins.forEach(function (w) {
+      var k = tall.indexOf(Math.min.apply(null, tall));
+      /* keep students mixed: skip a column whose last card is the same student, if another one is nearly as short */
+      var last = cols[k][cols[k].length - 1];
+      if (last && last.student === w.student) {
+        for (var c2 = 0, best = -1; c2 < n; c2++) {
+          var l2 = cols[c2][cols[c2].length - 1];
+          if (c2 !== k && !(l2 && l2.student === w.student) && tall[c2] - tall[k] < .9 && (best < 0 || tall[c2] < tall[best])) best = c2;
+        }
+        if (best >= 0) k = best;
+      }
+      cols[k].push(w); tall[k] += w.h / w.w + .05;
+    });
+    var speeds = desk ? [32, 37, 34, 40] : [28, 34];
     wall.innerHTML = cols.map(function (list) {
       var once = list.map(function (w) { return card(w, false); }).join('');
       return '<div class="wall-col"><div class="wall-track">' + once + (reduced ? '' : list.map(function (w) { return card(w, true); }).join('')) + '</div></div>';
